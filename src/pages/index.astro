@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import About from '../components/About.astro';
+import Tools from '../components/Tools.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Education from '../components/Education.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main>
+    <About />
+    <Tools />
+    <Experience />
+    <Projects />
+    <Education />
+  </main>
+  <Footer />
+</BaseLayout>

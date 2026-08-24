@@ -1,0 +1,44 @@
+---
+import { experienceData } from '../data/portfolio';
+---
+
+<section id="experience" class="py-10 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg)]">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="mb-6 pb-2.5 border-b-2 border-[var(--color-border-custom)]">
+      <h2 class="text-2xl sm:text-3xl font-sans font-extrabold text-[var(--color-text)]">Experience</h2>
+    </div>
+
+    <div class="space-y-6">
+      {experienceData.map((exp) => (
+        <div class="bg-[var(--color-card)] border-2 border-[var(--color-border-custom)] rounded-xl p-6 shadow-sm hover:border-[var(--color-accent-custom)] transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-xl font-sans font-extrabold text-[var(--color-text)]">{exp.role}</h3>
+              <div class="text-base font-bold text-[var(--color-subheading-custom)] mt-0.5">{exp.company}</div>
+            </div>
+            <span class="text-xs font-mono font-bold text-[var(--color-btn-text)] bg-[var(--color-accent-custom)] px-3 py-1 rounded border border-[var(--color-border-custom)] self-start sm:self-auto shrink-0">
+              {exp.period}
+            </span>
+          </div>
+
+          <ul class="space-y-2 mb-5">
+            {exp.highlights.map((point) => (
+              <li class="flex items-start gap-2.5 text-sm sm:text-base text-[var(--color-text)] font-semibold leading-relaxed">
+                <span class="text-[var(--color-accent-custom)] font-extrabold text-lg leading-none">›</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--color-border-subtle)]">
+            {exp.stack.map((item) => (
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-[var(--color-tag-bg)] text-[var(--color-text)] border border-[var(--color-border-custom)]/25">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

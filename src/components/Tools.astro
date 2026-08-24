@@ -1,0 +1,28 @@
+---
+import { skillsGroups } from '../data/portfolio';
+---
+
+<section id="tools" class="py-10 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg)]">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="mb-6 pb-2.5 border-b-2 border-[var(--color-border-custom)]">
+      <h2 class="text-2xl sm:text-3xl font-sans font-extrabold text-[var(--color-text)]">Tools & Proficiency</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {skillsGroups.map((group) => (
+        <div class="bg-[var(--color-card)] border-2 border-[var(--color-border-custom)] rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-mono uppercase tracking-wider font-extrabold text-[var(--color-subheading-custom)] mb-4 pb-2 border-b border-[var(--color-border-subtle)]">
+            {group.category}
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {group.skills.map((skill) => (
+              <span class="px-3 py-1.5 rounded-lg bg-[var(--color-tag-bg)] text-sm font-bold text-[var(--color-text)] border border-[var(--color-border-custom)]/30 hover:border-[var(--color-subheading-custom)] hover:bg-[var(--color-accent-custom)] hover:text-[var(--color-btn-text)] transition-colors">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

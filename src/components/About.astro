@@ -1,0 +1,56 @@
+---
+import { portfolioProfile } from '../data/portfolio';
+---
+
+<section id="about" class="pt-10 pb-10 border-b border-[var(--color-border-subtle)]">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      
+      <!-- Photo / Rounded Square Graphic Frame -->
+      <div class="md:col-span-4 flex justify-center md:justify-start">
+        <div class="w-full max-w-[280px] md:max-w-none rounded-2xl bg-[var(--color-card)] border-2 border-[var(--color-border-custom)] p-4 flex flex-col items-center relative overflow-hidden shadow-md">
+          <!-- Rounded Square Picture Container with Margin -->
+          <div class="w-full aspect-square p-3 bg-[var(--color-card-subtle)] rounded-xl border-2 border-[var(--color-border-custom)] flex items-center justify-center relative overflow-hidden">
+            <svg class="w-full h-full text-[var(--color-border-custom)]" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="144" height="144" rx="20" class="fill-[var(--color-card)] stroke-[var(--color-border-custom)]" stroke-width="2.5" />
+              <!-- Portrait head & body -->
+              <circle cx="80" cy="58" r="26" class="fill-[var(--color-accent-custom)] stroke-[var(--color-border-custom)]" stroke-width="2.5" />
+              <path d="M38 132 C38 100, 58 92, 80 92 C102 92, 122 100, 122 132" class="fill-[var(--color-subheading-custom)] stroke-[var(--color-border-custom)]" stroke-width="2.5" />
+              <!-- Geometric accents -->
+              <path d="M22 28 H46" class="stroke-[var(--color-accent-custom)]" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M114 130 H138" class="stroke-[var(--color-subheading-custom)]" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="132" cy="30" r="4" class="fill-[var(--color-accent-custom)]" stroke="var(--color-border-custom)" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Info & Role Headline -->
+      <div class="md:col-span-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-card)] border-2 border-[var(--color-border-custom)] text-xs font-mono tracking-wider uppercase text-[var(--color-text)] font-bold shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--color-accent-custom)] border border-[var(--color-border-custom)]"></span>
+            <span>Main Role: <strong class="text-[var(--color-subheading-custom)]">{portfolioProfile.mainRole}</strong></span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            {portfolioProfile.altRoles.map((role) => (
+              <span class="px-3 py-1 rounded-full bg-[var(--color-card)] border border-[var(--color-border-custom)]/40 text-xs font-mono tracking-wider text-[var(--color-muted)] font-bold">
+                {role}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-sans font-extrabold text-[var(--color-text)] leading-tight tracking-tight">
+          {portfolioProfile.name}
+        </h1>
+
+        <p class="text-lg sm:text-xl text-[var(--color-muted)] leading-relaxed font-semibold">
+          {portfolioProfile.shortBio}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>

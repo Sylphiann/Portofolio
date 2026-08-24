@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: var(--color-bg);
+  --color-surface: var(--color-card);
+  --color-border: var(--color-border-custom);
+  --color-accent: var(--color-accent-custom);
+  --color-terracotta: var(--color-subheading-custom);
+  --color-text-main: var(--color-text);
+  --color-text-muted: var(--color-muted);
+
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+:root {
+  --color-bg: #F7F7F7;
+  --color-card: #FFFFFF;
+  --color-card-subtle: #F7F7F7;
+  --color-border-custom: #33221d;
+  --color-border-subtle: rgba(51, 34, 29, 0.12);
+  --color-text: #33221d;
+  --color-muted: rgba(51, 34, 29, 0.85);
+  --color-accent-custom: #FFB22C;
+  --color-subheading-custom: #854836;
+  --color-tag-bg: #F7F7F7;
+  --color-tag-text: #33221d;
+  --color-banner-bg: #33221d;
+  --color-banner-text: #F7F7F7;
+  --color-btn-text: #33221d;
+}
+
+html.dark {
+  /* Requested Dark Palette: #F2F2F2 #EAE4D5 #B6B09F #000000 */
+  --color-bg: #000000;
+  --color-card: #141414;
+  --color-card-subtle: #1c1c1c;
+  --color-border-custom: #B6B09F;
+  --color-border-subtle: rgba(182, 176, 159, 0.25);
+  --color-text: #F2F2F2;
+  --color-muted: #B6B09F;
+  --color-accent-custom: #EAE4D5;
+  --color-subheading-custom: #EAE4D5;
+  --color-tag-bg: #1a1a1a;
+  --color-tag-text: #F2F2F2;
+  --color-banner-bg: #141414;
+  --color-banner-text: #F2F2F2;
+  --color-btn-text: #000000;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background-color: var(--color-accent-custom);
+  color: var(--color-btn-text);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-subheading-custom);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-custom);
+}

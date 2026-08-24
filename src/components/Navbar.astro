@@ -1,0 +1,278 @@
+---
+import { portfolioProfile } from '../data/portfolio';
+
+const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Proficiency", href: "#tools" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
+];
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/90 border-b border-[var(--color-border-subtle)] transition-colors duration-200">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+    <a href="#" class="group flex items-center gap-2.5">
+      <span class="w-3.5 h-3.5 rounded-full bg-[var(--color-accent-custom)] inline-block border border-[var(--color-border-custom)] transition-transform duration-200 group-hover:scale-110"></span>
+      <span class="font-mono text-base tracking-wider font-bold text-[var(--color-text)]">AV.DATA</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-mono tracking-wider uppercase text-[var(--color-text)]/80 font-bold">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="transition-colors hover:text-[var(--color-accent-custom)] relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[var(--color-accent-custom)] hover:after:w-full after:transition-all after:duration-200"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Theme toggle button -->
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle theme"
+        class="p-2 rounded-lg border-2 border-[var(--color-border-custom)] bg-[var(--color-card)] text-[var(--color-text)] hover:bg-[var(--color-accent-custom)] hover:text-[var(--color-btn-text)] transition-all duration-200 cursor-pointer flex items-center justify-center shadow-xs"
+      >
+        <!-- Sun icon (dark mode) -->
+        <svg
+          class="w-4 h-4 hidden dark:block"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+        
+        <!-- Moon icon (light mode) -->
+        <svg
+          class="w-4 h-4 block dark:hidden"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+          ></path>
+        </svg>
+      </button>
+
+      <!-- Contact Dropdown Trigger & Popout -->
+      <div class="relative" id="contact-menu-container">
+        <!-- Mobile background scrim overlay -->
+        <div
+          id="contact-backdrop"
+          class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-40 sm:hidden"
+        ></div>
+
+        <button
+          id="contact-menu-button"
+          type="button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="relative z-50 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-mono uppercase tracking-wider font-bold bg-[var(--color-border-custom)] text-[var(--color-bg)] rounded-md hover:bg-[var(--color-accent-custom)] hover:text-[var(--color-btn-text)] transition-all duration-200 cursor-pointer"
+        >
+          <span>Contact</span>
+          <svg id="contact-arrow-icon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <!-- Dropdown Popout Card (Centered & responsive modal on mobile, positioned dropdown on desktop) -->
+        <div
+          id="contact-popout"
+          class="hidden fixed inset-x-3 top-16 sm:inset-x-auto sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:top-full sm:mt-2.5 sm:w-[430px] p-3.5 sm:p-4 bg-[var(--color-card)] border-2 border-[var(--color-border-custom)] rounded-2xl z-50 transition-all duration-150 shadow-xl sm:shadow-none"
+        >
+          <div class="px-2 py-1.5 mb-2.5 border-b border-[var(--color-border-subtle)] text-xs font-mono font-extrabold uppercase tracking-wider text-[var(--color-muted)] flex items-center justify-between">
+            <span>Direct Channels</span>
+            <span id="copy-status" class="text-[10px] sm:text-[11px] bg-[var(--color-accent-custom)] text-[var(--color-btn-text)] px-2.5 py-0.5 rounded font-bold transition-all">Click to Copy / Open</span>
+          </div>
+
+          <div class="space-y-2">
+            <!-- Phone / WhatsApp Copy Button -->
+            <button
+              id="copy-phone-btn"
+              type="button"
+              data-copy={portfolioProfile.phone}
+              class="w-full text-left flex items-center justify-between gap-2.5 p-2.5 sm:p-3 rounded-xl bg-[var(--color-card-subtle)] hover:bg-[var(--color-tag-bg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-border-custom)] transition-all group cursor-pointer"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#25D366]/20 text-[#25D366] flex items-center justify-center shrink-0 border border-[#25D366]/40 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.18-.553-1.898-.785-3.125-2.73-3.22-2.857-.094-.128-.767-1.021-.767-1.947 0-.927.484-1.381.657-1.57.172-.189.375-.236.5-.236.126 0 .25.002.359.007.116.006.27-.044.422.321.156.375.532 1.297.579 1.391.047.094.079.204.016.328-.063.125-.094.204-.188.313-.094.11-.197.245-.281.33-.094.093-.193.195-.083.383.11.189.488.805 1.05 1.305.723.642 1.332.84 1.52.934.188.094.298.078.407-.047.11-.125.469-.547.594-.735.125-.187.25-.156.422-.093.172.062 1.094.516 1.282.609.188.094.313.141.359.219.047.078.047.453-.097.858z"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.176L2 22l4.966-1.398A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 1.846c4.5 0 8.154 3.654 8.154 8.154s-3.654 8.154-8.154 8.154a8.106 8.106 0 01-4.342-1.253l-.312-.185-2.928.824.838-2.85-.203-.328A8.097 8.097 0 013.846 12c0-4.5 3.654-8.154 8.154-8.154z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 text-left">
+                  <div class="text-sm sm:text-base font-sans font-extrabold text-[var(--color-text)]">Phone / WhatsApp</div>
+                  <div class="text-xs sm:text-sm font-mono font-bold text-[var(--color-muted)] truncate">{portfolioProfile.phone}</div>
+                </div>
+              </div>
+              <span class="text-[11px] sm:text-xs font-mono font-bold px-2 sm:px-2.5 py-1 rounded bg-[var(--color-card)] border border-[var(--color-border-subtle)] text-[var(--color-muted)] group-hover:text-[var(--color-accent-custom)] shrink-0">Copy</span>
+            </button>
+
+            <!-- Gmail Copy Button -->
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-copy={portfolioProfile.email}
+              class="w-full text-left flex items-center justify-between gap-2.5 p-2.5 sm:p-3 rounded-xl bg-[var(--color-card-subtle)] hover:bg-[var(--color-tag-bg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-border-custom)] transition-all group cursor-pointer"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#EA4335]/20 text-[#EA4335] flex items-center justify-center shrink-0 border border-[#EA4335]/40 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 text-left">
+                  <div class="text-sm sm:text-base font-sans font-extrabold text-[var(--color-text)]">Email / Gmail</div>
+                  <div class="text-xs sm:text-sm font-mono font-bold text-[var(--color-muted)] truncate">{portfolioProfile.email}</div>
+                </div>
+              </div>
+              <span class="text-[11px] sm:text-xs font-mono font-bold px-2 sm:px-2.5 py-1 rounded bg-[var(--color-card)] border border-[var(--color-border-subtle)] text-[var(--color-muted)] group-hover:text-[var(--color-accent-custom)] shrink-0">Copy</span>
+            </button>
+
+            <!-- LinkedIn (Redirect) -->
+            <a
+              href={portfolioProfile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              class="w-full text-left flex items-center justify-between gap-2.5 p-2.5 sm:p-3 rounded-xl bg-[var(--color-card-subtle)] hover:bg-[var(--color-tag-bg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-border-custom)] transition-all group"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0A66C2]/20 text-[#0A66C2] flex items-center justify-center shrink-0 border border-[#0A66C2]/40 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v7.6h2.8v-7.6h-2.8M7.86 6.54a1.63 1.63 0 1 0 0 3.25 1.63 1.63 0 0 0 0-3.25z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 text-left">
+                  <div class="text-sm sm:text-base font-sans font-extrabold text-[var(--color-text)]">LinkedIn</div>
+                  <div class="text-xs sm:text-sm font-mono font-bold text-[var(--color-muted)] truncate">{portfolioProfile.linkedinHandle}</div>
+                </div>
+              </div>
+              <span class="text-[11px] sm:text-xs font-mono font-bold px-2 sm:px-2.5 py-1 rounded bg-[var(--color-card)] border border-[var(--color-border-subtle)] text-[var(--color-muted)] group-hover:text-[var(--color-accent-custom)] shrink-0">Open ↗</span>
+            </a>
+
+            <!-- GitHub (Redirect) -->
+            <a
+              href={portfolioProfile.github}
+              target="_blank"
+              rel="noreferrer"
+              class="w-full text-left flex items-center justify-between gap-2.5 p-2.5 sm:p-3 rounded-xl bg-[var(--color-card-subtle)] hover:bg-[var(--color-tag-bg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-border-custom)] transition-all group"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--color-border-custom)]/20 text-[var(--color-text)] flex items-center justify-center shrink-0 border border-[var(--color-border-custom)]/40 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 text-left">
+                  <div class="text-sm sm:text-base font-sans font-extrabold text-[var(--color-text)]">GitHub</div>
+                  <div class="text-xs sm:text-sm font-mono font-bold text-[var(--color-muted)] truncate">{portfolioProfile.githubHandle}</div>
+                </div>
+              </div>
+              <span class="text-[11px] sm:text-xs font-mono font-bold px-2 sm:px-2.5 py-1 rounded bg-[var(--color-card)] border border-[var(--color-border-subtle)] text-[var(--color-muted)] group-hover:text-[var(--color-accent-custom)] shrink-0">Open ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  // Theme Toggle Logic
+  const toggleBtn = document.getElementById('theme-toggle');
+  toggleBtn?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+
+  // Contact Dropdown Popout Logic
+  const contactBtn = document.getElementById('contact-menu-button');
+  const contactPopout = document.getElementById('contact-popout');
+  const contactBackdrop = document.getElementById('contact-backdrop');
+  const contactArrow = document.getElementById('contact-arrow-icon');
+  const contactContainer = document.getElementById('contact-menu-container');
+  const copyStatus = document.getElementById('copy-status');
+
+  const openPopout = () => {
+    contactPopout?.classList.remove('hidden');
+    contactBackdrop?.classList.remove('hidden');
+    contactBtn?.setAttribute('aria-expanded', 'true');
+    contactArrow?.classList.add('rotate-180');
+  };
+
+  const closePopout = () => {
+    contactPopout?.classList.add('hidden');
+    contactBackdrop?.classList.add('hidden');
+    contactBtn?.setAttribute('aria-expanded', 'false');
+    contactArrow?.classList.remove('rotate-180');
+  };
+
+  const togglePopout = () => {
+    const isHidden = contactPopout?.classList.contains('hidden');
+    if (isHidden) {
+      openPopout();
+    } else {
+      closePopout();
+    }
+  };
+
+  contactBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePopout();
+  });
+
+  contactBackdrop?.addEventListener('click', () => {
+    closePopout();
+  });
+
+  // Copy-to-clipboard handler for Phone and Email
+  const handleCopy = (text, label) => {
+    navigator.clipboard.writeText(text).then(() => {
+      if (copyStatus) {
+        copyStatus.textContent = `Copied ${label}!`;
+        setTimeout(() => {
+          copyStatus.textContent = 'Click to Copy / Open';
+        }, 2000);
+      }
+    });
+  };
+
+  document.getElementById('copy-phone-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const val = e.currentTarget.getAttribute('data-copy');
+    if (val) handleCopy(val, 'Phone');
+  });
+
+  document.getElementById('copy-email-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const val = e.currentTarget.getAttribute('data-copy');
+    if (val) handleCopy(val, 'Email');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (contactContainer && !contactContainer.contains(e.target)) {
+      closePopout();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closePopout();
+    }
+  });
+</script>
